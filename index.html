@@ -733,7 +733,8 @@ let currentModalPhotos = [];
 function safeId(str) {
   return String(str || "").replace(/[^a-zA-Z0-9_-]/g, "");
 }
-const PLACEHOLDER_IMG = "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80";
+// Recuadro neutro (no una foto de otro alojamiento) cuando una imagen no carga
+const PLACEHOLDER_IMG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="100%" height="100%" fill="#e2e8f0"/><text x="50%" y="50%" fill="#64748b" font-family="Segoe UI,Arial,sans-serif" font-size="34" text-anchor="middle" dominant-baseline="middle">Foto no disponible</text></svg>');
 function safeImgUrl(url) {
   const s = String(url || "").trim();
   // Google limita los enlaces drive.google.com/uc?export=view dentro de <img>;
