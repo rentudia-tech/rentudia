@@ -909,6 +909,7 @@ function openDetail(id) {
         <p style="font-size:0.86rem; color:var(--muted);"><strong>Servicios incluidos:</strong> ${esc(item.servicios_incluidos)}</p>
         <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;"><strong>Características:</strong> ${esc(item.caracteristicas)}</p>
         <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;"><strong>Anfitrión:</strong> ${esc(item.nombre_anfitrion)}</p>
+        ${contactHtml(item)}
       </div>
       <div>
         <div class="calc-box">
@@ -941,6 +942,31 @@ function openDetail(id) {
   `;
   updateCalc(mensual, admin);
   document.getElementById("detailModal").classList.add("open");
+}
+
+// Contacto del anfitrión: botón de WhatsApp y llamada si es teléfono, o correo si es un email.
+// (Sheets puede guardar el teléfono como número, por eso se convierte a texto.)
+function contactHtml(item) {
+  const raw = String(item.contacto_anfitrion ?? "").trim();
+  if (!raw) return "";
+  const box = (inner) => `<div style="margin-top:14px; padding:12px; border:1px solid var(--border); border-radius:12px; background:#f8fafc;">
+      <div style="font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:8px;">CONTACTO DEL ANFITRIÓN</div>${inner}</div>`;
+  const email = raw.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
+  if (email) {
+    return box(`<a class="btn btn-outline" href="mailto:${esc(email[0])}?subject=${encodeURIComponent("Rentudia: " + (item.titulo || ""))}">✉️ ${esc(email[0])}</a>`);
+  }
+  let digits = raw.replace(/\D/g, "");
+  if (digits.length < 7) return box(`<div style="font-size:0.9rem;">${esc(raw)}</div>`);
+  if (digits.length === 10 && digits.startsWith("3")) digits = "57" + digits; // celular colombiano sin indicativo
+  const shown = digits.startsWith("57") && digits.length === 12
+    ? "+57 " + digits.slice(2, 5) + " " + digits.slice(5, 8) + " " + digits.slice(8)
+    : "+" + digits;
+  const waText = encodeURIComponent("Hola, vi tu alojamiento \"" + (item.titulo || "") + "\" en Rentudia y me interesa.");
+  return box(`<div style="font-size:1rem; font-weight:700; margin-bottom:8px;">📞 ${esc(shown)}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-success" href="https://wa.me/${digits}?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-outline" href="tel:+${digits}">Llamar</a>
+      </div>`);
 }
 
 function updateCalc(mensual, admin) {
