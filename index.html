@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rentudia — Alojamiento estudiantil cerca a la Javeriana</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --accent: #e05a47;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn:hover { background: #eef2f6; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .banner {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    main {
+      max-width: 1200px;
+      margin: 20px auto 60px;
+      padding: 0 20px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .filters {
+      background: var(--surface);
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform .15s;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-img-wrap {
+      position: relative;
+      height: 195px;
+      background: #e2e8f0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: none;
+      background: rgba(255,255,255,0.92);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .dist-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(30,58,95,0.9);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .card-price {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .card-price span { font-weight: 400; font-size: 0.82rem; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity .15s, background .15s;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .panel {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .panel h2 { margin-bottom: 8px; color: var(--primary); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .full { grid-column: 1 / -1; }
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .dropzone.dragover { border-color: var(--primary); background: #eff6ff; }
+    .preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .preview-item {
+      position: relative;
+      width: 96px;
+      height: 76px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-item button {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .honeypot { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+    .quota-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .quota-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .quota-val { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-pub { background: var(--success-bg); color: var(--success); }
+    .badge-pend { background: var(--warn-bg); color: var(--warn); }
+    .badge-paus { background: var(--danger-bg); color: var(--danger); }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 900px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      border: none;
+      background: #f1f5f9;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .carousel {
+      position: relative;
+      height: 320px;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .carousel img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.88);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .carousel-prev { left: 10px; }
+    .carousel-next { right: 10px; }
+    .detail-cols {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 760px) {
+      .detail-cols { grid-template-columns: 1fr; }
+    }
+    .calc-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .msg { padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; margin-top: 12px; }
+    .msg-ok { background: var(--success-bg); color: var(--success); }
+    .msg-err { background: var(--danger-bg); color: var(--danger); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand" onclick="switchTab('explorar')">
+      <div class="brand-badge">R</div>
+      <span>Rentudia</span>
+    </div>
+    <nav>
+      <button class="tab-btn active" data-tab="explorar" onclick="switchTab('explorar')">Explorar</button>
+      <button class="tab-btn" data-tab="anfitrion" onclick="switchTab('anfitrion')">Modo Anfitrión</button>
+      <button class="tab-btn" data-tab="favoritos" onclick="switchTab('favoritos')">Favoritos (<span id="favCount">0</span>)</button>
+      <button class="tab-btn" data-tab="solicitudes" onclick="switchTab('solicitudes')">Solicitudes</button>
+      <button class="tab-btn" data-tab="admin" onclick="switchTab('admin')">Panel Admin</button>
+    </nav>
+  </div>
+</header>
+
+<div id="modeBanner" class="banner" style="display:none;">
+  <span>Modo vista previa local (sin URL de Apps Script configurada). Edita <strong>DEFAULT_APPS_SCRIPT_URL</strong> cuando despliegues tu backend.</span>
+</div>
+
+<main>
+  <!-- 1. EXPLORAR -->
+  <section id="tab-explorar" class="section active">
+    <div class="filters">
+      <div class="field">
+        <label>Barrio</label>
+        <select id="filterBarrio" onchange="renderExplore()">
+          <option value="">Todos los barrios</option>
+          <option>Chapinero Alto</option>
+          <option>La Merced</option>
+          <option>Marly</option>
+          <option>Pardo Rubio</option>
+          <option>Palermo</option>
+          <option>Sucre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tipo de alojamiento</label>
+        <select id="filterTipo" onchange="renderExplore()">
+          <option value="">Todos los tipos</option>
+          <option>Apartaestudio</option>
+          <option>Habitación privada</option>
+          <option>Apartamento completo</option>
+          <option>Residencia estudiantil</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Distancia máx. (min caminando)</label>
+        <input id="filterDist" type="number" min="1" max="60" placeholder="Ej. 15" oninput="renderExplore()" />
+      </div>
+      <div class="field">
+        <label>Presupuesto máx. (COP)</label>
+        <input id="filterPrecio" type="number" min="0" step="50000" placeholder="Ej. 1800000" oninput="renderExplore()" />
+      </div>
+    </div>
+    <div id="exploreGrid" class="grid"></div>
+  </section>
+
+  <!-- 2. MODO ANFITRIÓN -->
+  <section id="tab-anfitrion" class="section">
+    <div class="panel">
+      <h2>Publica tu alojamiento</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Los anuncios nuevos quedan privados hasta ser revisados y aprobados por el equipo de Rentudia.</p>
+      <form id="hostForm" onsubmit="submitListing(event)">
+        <div class="honeypot">
+          <label>Website</label>
+          <input type="text" id="hostWebsite" autocomplete="off" tabindex="-1" />
+        </div>
+        <div class="form-grid">
+          <div class="field full">
+            <label>Título del anuncio *</label>
+            <input id="hTitulo" required maxlength="120" placeholder="Ej. Apartaestudio luminoso cerca a la Javeriana" />
+          </div>
+          <div class="field">
+            <label>Barrio *</label>
+            <select id="hBarrio" required>
+              <option>Chapinero Alto</option>
+              <option>La Merced</option>
+              <option>Marly</option>
+              <option>Pardo Rubio</option>
+              <option>Palermo</option>
+              <option>Sucre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tipo *</label>
+            <select id="hTipo" required>
+              <option>Apartaestudio</option>
+              <option>Habitación privada</option>
+              <option>Apartamento completo</option>
+              <option>Residencia estudiantil</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Precio mensual (COP) *</label>
+            <input id="hPrecio" type="number" required min="100000" />
+          </div>
+          <div class="field">
+            <label>Administración (COP)</label>
+            <input id="hAdmin" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label>Distancia a la Javeriana (min) *</label>
+            <input id="hDist" type="number" required min="1" max="120" value="10" />
+          </div>
+          <div class="field">
+            <label>Área (m²)</label>
+            <input id="hArea" type="number" min="5" value="25" />
+          </div>
+          <div class="field">
+            <label>Habitaciones</label>
+            <input id="hHab" type="number" min="0" value="1" />
+          </div>
+          <div class="field">
+            <label>Baños</label>
+            <input id="hBanos" type="number" min="1" value="1" />
+          </div>
+          <div class="field">
+            <label>Capacidad (estudiantes)</label>
+            <input id="hCap" type="number" min="1" value="1" />
+          </div>
+          <div class="field">
+            <label>Dirección aproximada</label>
+            <input id="hDir" maxlength="120" placeholder="Ej. Cra. 5 con Calle 43" />
+          </div>
+          <div class="field">
+            <label>Servicios incluidos</label>
+            <input id="hServ" maxlength="200" placeholder="Agua, Luz, Internet..." />
+          </div>
+          <div class="field full">
+            <label>Características (separadas por coma)</label>
+            <input id="hCarac" maxlength="300" placeholder="Amoblado, Escritorio, WiFi fibra, Portería 24h" />
+          </div>
+          <div class="field full">
+            <label>Descripción</label>
+            <textarea id="hDesc" rows="3" maxlength="1200" placeholder="Describe el espacio, reglas de convivencia y cercanía al campus..."></textarea>
+          </div>
+          <div class="field">
+            <label>Nombre del anfitrión *</label>
+            <input id="hNombre" required maxlength="100" />
+          </div>
+          <div class="field">
+            <label>Contacto (WhatsApp / Correo) *</label>
+            <input id="hContacto" required maxlength="80" />
+          </div>
+          <div class="field full">
+            <label>Fotos (máximo 6, JPG/PNG/WebP — compresión automática a ≤ 1 MB)</label>
+            <div id="dropzone" class="dropzone" onclick="document.getElementById('photoInput').click()">
+              Arrastra y suelta tus fotos aquí o haz clic para seleccionar (hasta 6 fotos)
+              <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none" />
+            </div>
+            <div id="previewGrid" class="preview-grid"></div>
+          </div>
+        </div>
+        <div style="margin-top:18px;">
+          <button id="btnSubmitListing" type="submit" class="btn btn-primary">Enviar anuncio para revisión</button>
+        </div>
+        <div id="hostMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. FAVORITOS -->
+  <section id="tab-favoritos" class="section">
+    <div class="panel" style="margin-bottom:16px;">
+      <h2>Tus alojamientos favoritos</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Guardados localmente en tu navegador.</p>
+    </div>
+    <div id="favGrid" class="grid"></div>
+  </section>
+
+  <!-- 4. SOLICITUDES -->
+  <section id="tab-solicitudes" class="section">
+    <div class="panel">
+      <h2>Mis solicitudes enviadas</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">Historial local de reservas y visitas enviadas desde este navegador.</p>
+      <div id="myRequestsBox"></div>
+    </div>
+  </section>
+
+  <!-- 5. PANEL ADMIN -->
+  <section id="tab-admin" class="section">
+    <div class="panel" id="adminLoginPanel">
+      <h2>Panel de Administración</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Ingresa tu clave de administrador (enviada únicamente por POST).</p>
+      <div style="display:flex; gap:10px; max-width:440px;">
+        <input id="adminKeyInput" type="password" placeholder="Clave de administrador" style="flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:10px;" />
+        <button id="btnAdminLogin" class="btn btn-primary" onclick="loadAdminData()">Ingresar</button>
+      </div>
+      <div id="adminLoginMsg"></div>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2>Resumen y Cuotas</h2>
+          <button class="btn btn-outline btn-sm" onclick="loadAdminData()">Actualizar</button>
+        </div>
+        <div class="quota-grid" id="quotaGrid"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Alojamientos</h2>
+        <div class="table-wrap">
+          <table id="adminListingsTable">
+            <thead>
+              <tr>
+                <th>ID</th><th>Título</th><th>Barrio</th><th>Precio</th><th>Estado</th><th>Fotos</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Solicitudes de estudiantes</h2>
+        <div class="table-wrap">
+          <table id="adminRequestsTable">
+            <thead>
+              <tr>
+                <th>ID</th><th>Alojamiento</th><th>Estudiante</th><th>Contacto</th><th>Ingreso / Meses</th><th>Estado</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL DETALLE -->
+<div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// =============================================================================
+// CONFIGURACIÓN (Dejar vacía hasta desplegar Code.gs como Web App /exec)
+// =============================================================================
+const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTHnULTsaINvP1AIVtTjQM7hygVdWSsT1c_i1y02tLC-oBiUtH0wcA5ELYzce-3dBweA/exec";
+
+const SAMPLE_LISTINGS = [
+  {
+    id: "RENT-1001", titulo: "Apartaestudio luminoso con vista a los Cerros",
+    barrio: "Chapinero Alto", tipo: "Apartaestudio", precio_mensual_cop: 1650000,
+    administracion_cop: 180000, servicios_incluidos: "Agua, Luz, Gas, Internet 300MB",
+    distancia_javeriana_min: 8, direccion_aprox: "Cra. 5 con Calle 43", area_m2: 34,
+    habitaciones: 1, banos: 1, capacidad: 1,
+    caracteristicas: "Amoblado, Escritorio ergonómico, Cocina integral, Portería 24h, Bicicletero",
+    descripcion: "Espacio tranquilo ideal para estudiantes de posgrado o últimos semestres. Excelente iluminación natural y acceso rápido a la Carrera 7.",
+    nombre_anfitrion: "María Fernanda López", contacto_anfitrion: "3105550101",
+    fotos_urls: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+    estado: "Publicado", fecha_creacion: "2026-12-19"
+  },
+  {
+    id: "RENT-1002", titulo: "Habitación privada con baño en casa patrimonial",
+    barrio: "La Merced", tipo: "Habitación privada", precio_mensual_cop: 980000,
+    administracion_cop: 0, servicios_incluidos: "Todos incluidos + Lavandería",
+    distancia_javeriana_min: 10, direccion_aprox: "Cra. 13 con Calle 37", area_m2: 18,
+    habitaciones: 1, banos: 1, capacidad: 1,
+    caracteristicas: "Baño privado, Cama doble, Zona de estudio compartida, Patio interior, WiFi fibra",
+    descripcion: "Casa tradicional restaurada en el corazón de La Merced, a pasos del Parque Nacional y muy cerca de la Facultad de Arquitectura y Diseño.",
+    nombre_anfitrion: "Carlos Eduardo Ruiz", contacto_anfitrion: "3115550202",
+    fotos_urls: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+    estado: "Publicado", fecha_creacion: "2026-12-19"
+  },
+  {
+    id: "RENT-1003", titulo: "Loft moderno cerca a estación Marly",
+    barrio: "Marly", tipo: "Apartamento completo", precio_mensual_cop: 2100000,
+    administracion_cop: 220000, servicios_incluidos: "Agua, Internet 200MB",
+    distancia_javeriana_min: 12, direccion_aprox: "Calle 49 con Cra. 9", area_m2: 46,
+    habitaciones: 2, banos: 1, capacidad: 2,
+    caracteristicas: "Ideal para roommates, Balcón, Calentador a gas, Vigilancia privada, Ascensor",
+    descripcion: "Apartamento funcional para compartir entre dos estudiantes. Cercano a supermercados, papelerías y transporte hacia toda Bogotá.",
+    nombre_anfitrion: "Andrés Felipe Castro", contacto_anfitrion: "3125550303",
+    fotos_urls: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+    estado: "Publicado", fecha_creacion: "2026-12-19"
+  },
+  {
+    id: "RENT-1004", titulo: "Habitación estudiantil económica a 5 minutos",
+    barrio: "Pardo Rubio", tipo: "Habitación privada", precio_mensual_cop: 850000,
+    administracion_cop: 0, servicios_incluidos: "Agua, Luz, Internet, Gas",
+    distancia_javeriana_min: 5, direccion_aprox: "Cra. 6 con Calle 40", area_m2: 14,
+    habitaciones: 1, banos: 1, capacidad: 1,
+    caracteristicas: "Cerca al campus, Ambiente académico, Cocina compartida, Closet amplio",
+    descripcion: "Ubicación inmejorable subiendo por la calle 40. Perfecta para ahorrar tiempo y transporte en clases de las 7:00 a.m.",
+    nombre_anfitrion: "Lucía Gómez", contacto_anfitrion: "3135550404",
+    fotos_urls: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+    estado: "Publicado", fecha_creacion: "2026-12-19"
+  },
+  {
+    id: "RENT-1005", titulo: "Residencia compartida con coworking y terraza",
+    barrio: "Palermo", tipo: "Residencia estudiantil", precio_mensual_cop: 1250000,
+    administracion_cop: 0, servicios_incluidos: "Todos incluidos + Aseo quincenal",
+    distancia_javeriana_min: 14, direccion_aprox: "Calle 45 con Cra. 17", area_m2: 20,
+    habitaciones: 1, banos: 1, capacidad: 1,
+    caracteristicas: "Sala de coworking, Gimnasio básico, Terraza BBQ, Cámaras de seguridad",
+    descripcion: "Residencia diseñada para universitarios con áreas comunes para estudiar en grupo y socializar. A minutos del Parkway.",
+    nombre_anfitrion: "Residencia Palermo Javeriana", contacto_anfitrion: "3145550505",
+    fotos_urls: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
+    estado: "Publicado", fecha_creacion: "2026-12-19"
+  },
+  {
+    id: "RENT-1006", titulo: "Estudio remodelado con balcón en Sucre",
+    barrio: "Sucre", tipo: "Apartaestudio", precio_mensual_cop: 1480000,
+    administracion_cop: 120000, servicios_incluidos: "Agua, Internet 300MB",
+    distancia_javeriana_min: 7, direccion_aprox: "Cra. 13 con Calle 42", area_m2: 30,
+    habitaciones: 1, banos: 1, capacidad: 1,
+    caracteristicas: "Remodelado, Balcón interior, Cerradura digital, Cocina equipada, Zona tranquila",
+    descripcion: "Estudio recién renovado en calle residencial de Sucre, a dos cuadras de la Avenida 39 y a caminata corta de la entrada principal.",
+    nombre_anfitrion: "Javier Morales", contacto_anfitrion: "3155550606",
+    fotos_urls: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
+    estado: "Publicado", fecha_creacion: "2026-12-19"
+  }
+];
+
+// Los ejemplos solo se usan en vista previa local (sin backend). Con backend se muestran solo datos reales.
+let listings = DEFAULT_APPS_SCRIPT_URL ? [] : [...SAMPLE_LISTINGS];
+let listingsError = "";
+let listingsLoading = !!DEFAULT_APPS_SCRIPT_URL;
+let adminKeySession = "";
+let compressedPhotos = [];
+let currentCarouselIdx = 0;
+let currentModalPhotos = [];
+
+// Sanitización obligatoria
+function safeId(str) {
+  return String(str || "").replace(/[^a-zA-Z0-9_-]/g, "");
+}
+const PLACEHOLDER_IMG = "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80";
+function safeImgUrl(url) {
+  const s = String(url || "").trim();
+  // Google limita los enlaces drive.google.com/uc?export=view dentro de <img>;
+  // el endpoint /thumbnail sí se muestra para archivos compartidos "cualquiera con el enlace".
+  const driveId = s.match(/^https:\/\/drive\.google\.com\/(?:uc|open|thumbnail)\?(?:.*&)?id=([a-zA-Z0-9_-]{10,})/i);
+  if (driveId) return "https://drive.google.com/thumbnail?id=" + driveId[1] + "&sz=w1600";
+  if (/^https:\/\//i.test(s) || /^http:\/\//i.test(s)) return s;
+  return PLACEHOLDER_IMG;
+}
+// Enlace para abrir la foto original en Drive (panel admin: fotos privadas visibles con la sesión de rentudia@gmail.com)
+function driveViewUrl(url) {
+  const m = String(url || "").match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+  return m ? "https://drive.google.com/file/d/" + m[1] + "/view" : safeImgUrl(url);
+}
+// Sheets convierte textos como "2027-01-15" en fechas; Apps Script las devuelve en ISO.
+function fmtDate(v) {
+  const s = String(v || "");
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+    const d = new Date(s);
+    if (!isNaN(d)) return d.toLocaleDateString("es-CO", { timeZone: "America/Bogota" });
+  }
+  return s;
+}
+const IMG_FALLBACK = `onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'"`;
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, function (c) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+  });
+}
+function cop(n) {
+  return "$" + Number(n || 0).toLocaleString("es-CO");
+}
+function getFavs() {
+  try { return JSON.parse(localStorage.getItem("rentudia_favs") || "[]"); } catch { return []; }
+}
+function saveFavs(arr) {
+  localStorage.setItem("rentudia_favs", JSON.stringify(arr));
+  document.getElementById("favCount").textContent = arr.length;
+}
+function toggleFav(id, e) {
+  if (e) e.stopPropagation();
+  const sid = safeId(id);
+  const favs = getFavs();
+  const idx = favs.indexOf(sid);
+  if (idx >= 0) favs.splice(idx, 1); else favs.push(sid);
+  saveFavs(favs);
+  renderExplore();
+  renderFavs();
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "tab-" + tab));
+  if (tab === "favoritos") renderFavs();
+  if (tab === "solicitudes") renderMyRequests();
+}
+
+// API helpers (POST con text/plain;charset=utf-8 para evitar preflight CORS)
+async function apiPost(payload) {
+  if (!DEFAULT_APPS_SCRIPT_URL) {
+    return { ok: false, error: "DEFAULT_APPS_SCRIPT_URL no está configurada aún." };
+  }
+  const res = await fetch(DEFAULT_APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}
+
+async function loadPublicListings() {
+  if (!DEFAULT_APPS_SCRIPT_URL) {
+    document.getElementById("modeBanner").style.display = "flex";
+    renderExplore();
+    return;
+  }
+  renderExplore();
+  try {
+    const res = await fetch(DEFAULT_APPS_SCRIPT_URL + "?action=public");
+    const data = await res.json();
+    if (data.ok && Array.isArray(data.alojamientos)) {
+      listings = data.alojamientos;
+      listingsError = "";
+    } else {
+      listingsError = data.error || "No se pudieron cargar los alojamientos.";
+    }
+  } catch (err) {
+    listingsError = "No se pudo conectar con el servidor. Revisa tu conexión y recarga la página.";
+  }
+  listingsLoading = false;
+  renderExplore();
+  renderFavs();
+}
+
+function cardHtml(item) {
+  const photos = String(item.fotos_urls || "").split(",").map(s => s.trim()).filter(Boolean);
+  const img = safeImgUrl(photos[0]);
+  const isFav = getFavs().includes(safeId(item.id));
+  return `
+    <article class="card">
+      <div class="card-img-wrap" onclick="openDetail('${safeId(item.id)}')">
+        <img src="${esc(img)}" alt="${esc(item.titulo)}" loading="lazy" ${IMG_FALLBACK} />
+        <button class="fav-btn" title="Guardar en favoritos" onclick="toggleFav('${safeId(item.id)}', event)">${isFav ? "❤️" : "🤍"}</button>
+        <div class="dist-pill">🚶 ${Number(item.distancia_javeriana_min || 0)} min a la Javeriana</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">${esc(item.barrio)} · ${esc(item.tipo)}</div>
+        <div class="card-title" onclick="openDetail('${safeId(item.id)}')">${esc(item.titulo)}</div>
+        <div style="font-size:0.83rem; color:var(--muted);">${Number(item.area_m2 || 0)} m² · ${Number(item.habitaciones || 0)} hab · ${Number(item.banos || 0)} baño</div>
+        <div class="card-price">${cop(item.precio_mensual_cop)} <span>/ mes ${Number(item.administracion_cop) > 0 ? "+ admin " + cop(item.administracion_cop) : "(admin inc.)"}</span></div>
+      </div>
+    </article>
+  `;
+}
+
+function renderExplore() {
+  const barrio = document.getElementById("filterBarrio").value;
+  const tipo = document.getElementById("filterTipo").value;
+  const maxDist = Number(document.getElementById("filterDist").value) || Infinity;
+  const maxPrecio = Number(document.getElementById("filterPrecio").value) || Infinity;
+
+  const filtered = listings.filter(item => {
+    if (String(item.estado || "").toLowerCase() !== "publicado") return false;
+    if (barrio && item.barrio !== barrio) return false;
+    if (tipo && item.tipo !== tipo) return false;
+    if (Number(item.distancia_javeriana_min || 0) > maxDist) return false;
+    if (Number(item.precio_mensual_cop || 0) > maxPrecio) return false;
+    return true;
+  });
+
+  const grid = document.getElementById("exploreGrid");
+  let emptyMsg = "No hay alojamientos que coincidan con tus filtros.";
+  if (listingsLoading) emptyMsg = "Cargando alojamientos...";
+  else if (listingsError) emptyMsg = esc(listingsError);
+  else if (!listings.length) emptyMsg = "Aún no hay alojamientos publicados. ¡Vuelve pronto!";
+  grid.innerHTML = filtered.length
+    ? filtered.map(cardHtml).join("")
+    : `<div class="panel" style="grid-column:1/-1; text-align:center;">${emptyMsg}</div>`;
+}
+
+function renderFavs() {
+  const favs = getFavs();
+  const items = listings.filter(x => favs.includes(safeId(x.id)));
+  document.getElementById("favGrid").innerHTML = items.length
+    ? items.map(cardHtml).join("")
+    : `<div class="panel" style="grid-column:1/-1; text-align:center;">Aún no tienes alojamientos guardados en Favoritos.</div>`;
+}
+
+function openDetail(id) {
+  const item = listings.find(x => safeId(x.id) === safeId(id));
+  if (!item) return;
+  currentModalPhotos = String(item.fotos_urls || "").split(",").map(s => safeImgUrl(s.trim())).filter(Boolean);
+  if (!currentModalPhotos.length) currentModalPhotos = [safeImgUrl("")];
+  currentCarouselIdx = 0;
+
+  const mensual = Number(item.precio_mensual_cop || 0);
+  const admin = Number(item.administracion_cop || 0);
+
+  document.getElementById("modalContent").innerHTML = `
+    <div class="carousel">
+      <img id="carouselImg" src="${esc(currentModalPhotos[0])}" onclick="window.open(this.src,'_blank')" ${IMG_FALLBACK} />
+      ${currentModalPhotos.length > 1 ? `
+        <button class="carousel-nav carousel-prev" onclick="moveCarousel(-1)">‹</button>
+        <button class="carousel-nav carousel-next" onclick="moveCarousel(1)">›</button>
+      ` : ""}
+    </div>
+    <div class="detail-cols">
+      <div>
+        <div class="card-meta">${esc(item.barrio)} · ${esc(item.tipo)} · ${esc(item.direccion_aprox || "Ubicación aproximada")}</div>
+        <h2 style="margin:6px 0; color:var(--primary);">${esc(item.titulo)}</h2>
+        <p style="margin:10px 0; font-size:0.94rem;">${esc(item.descripcion)}</p>
+        <p style="font-size:0.86rem; color:var(--muted);"><strong>Servicios incluidos:</strong> ${esc(item.servicios_incluidos)}</p>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;"><strong>Características:</strong> ${esc(item.caracteristicas)}</p>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;"><strong>Anfitrión:</strong> ${esc(item.nombre_anfitrion)}</p>
+      </div>
+      <div>
+        <div class="calc-box">
+          <h3 style="font-size:0.95rem; margin-bottom:8px;">Calculadora semestral de costos</h3>
+          <label style="font-size:0.8rem; color:var(--muted);">Duración del semestre:</label>
+          <select id="calcMeses" onchange="updateCalc(${mensual}, ${admin})" style="width:100%; padding:7px; border:1px solid var(--border); border-radius:8px; margin:6px 0;">
+            <option value="4">4 meses</option>
+            <option value="5" selected>5 meses</option>
+            <option value="6">6 meses</option>
+          </select>
+          <div style="font-size:0.88rem;" id="calcOutput"></div>
+        </div>
+        <form onsubmit="submitRequest(event, '${safeId(item.id)}')">
+          <div class="honeypot"><input type="text" id="reqWebsite" tabindex="-1" autocomplete="off" /></div>
+          <h3 style="font-size:0.95rem; margin-bottom:8px;">Solicitar visita o reserva</h3>
+          <div class="field" style="margin-bottom:8px;"><input id="rNombre" required placeholder="Nombre completo *" maxlength="100" /></div>
+          <div class="field" style="margin-bottom:8px;"><input id="rCorreo" type="email" required placeholder="Correo institucional o personal *" maxlength="120" /></div>
+          <div class="field" style="margin-bottom:8px;"><input id="rTel" required placeholder="Teléfono / WhatsApp *" maxlength="40" /></div>
+          <div class="field" style="margin-bottom:8px;"><input id="rCarrera" placeholder="Carrera y semestre" maxlength="120" /></div>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <div class="field" style="flex:1;"><input id="rFecha" type="date" /></div>
+            <div class="field" style="width:90px;"><input id="rMeses" type="number" min="1" max="24" value="5" title="Meses" /></div>
+          </div>
+          <div class="field" style="margin-bottom:10px;"><textarea id="rMensaje" rows="2" placeholder="Mensaje para el anfitrión" maxlength="800"></textarea></div>
+          <button id="btnSendReq" class="btn btn-primary" style="width:100%;" type="submit">Enviar solicitud</button>
+          <div id="reqMsg"></div>
+        </form>
+      </div>
+    </div>
+  `;
+  updateCalc(mensual, admin);
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function updateCalc(mensual, admin) {
+  const meses = Number(document.getElementById("calcMeses").value || 5);
+  const totalMes = mensual + admin;
+  const totalSem = totalMes * meses;
+  document.getElementById("calcOutput").innerHTML = `
+    <div>Mensual total: <strong>${cop(totalMes)}</strong></div>
+    <div style="font-size:1.05rem; color:var(--primary); margin-top:4px;">Total (${meses} meses): <strong>${cop(totalSem)}</strong></div>
+  `;
+}
+
+function moveCarousel(dir) {
+  currentCarouselIdx = (currentCarouselIdx + dir + currentModalPhotos.length) % currentModalPhotos.length;
+  document.getElementById("carouselImg").src = currentModalPhotos[currentCarouselIdx];
+}
+
+function closeModal() {
+  document.getElementById("detailModal").classList.remove("open");
+}
+
+async function submitRequest(e, alojamientoId) {
+  e.preventDefault();
+  // El título se busca aquí (antes iba incrustado en el onsubmit y un apóstrofo rompía el formulario)
+  const itemSel = listings.find(x => safeId(x.id) === safeId(alojamientoId));
+  const tituloAlojamiento = itemSel ? String(itemSel.titulo || "") : "";
+  const btn = document.getElementById("btnSendReq");
+  const box = document.getElementById("reqMsg");
+  btn.disabled = true;
+  btn.textContent = "Enviando...";
+
+  const payload = {
+    action: "create_request",
+    website: document.getElementById("reqWebsite").value,
+    data: {
+      alojamiento_id: alojamientoId,
+      titulo_alojamiento: tituloAlojamiento,
+      nombre_estudiante: document.getElementById("rNombre").value,
+      correo_estudiante: document.getElementById("rCorreo").value,
+      telefono_estudiante: document.getElementById("rTel").value,
+      carrera_semestre: document.getElementById("rCarrera").value,
+      fecha_ingreso: document.getElementById("rFecha").value,
+      duracion_meses: Number(document.getElementById("rMeses").value) || 5,
+      mensaje: document.getElementById("rMensaje").value
+    }
+  };
+
+  try {
+    const res = DEFAULT_APPS_SCRIPT_URL ? await apiPost(payload) : { ok: true, id: "DEMO-" + Date.now().toString().slice(-4), message: "Solicitud guardada en modo vista previa." };
+    if (res.ok) {
+      const local = JSON.parse(localStorage.getItem("rentudia_reqs") || "[]");
+      local.unshift({ ...payload.data, id: res.id, estado: "Nueva", fecha: new Date().toLocaleDateString("es-CO") });
+      localStorage.setItem("rentudia_reqs", JSON.stringify(local));
+      box.innerHTML = `<div class="msg msg-ok">${esc(res.message || "Solicitud enviada.")}</div>`;
+      e.target.reset();
+    } else {
+      box.innerHTML = `<div class="msg msg-err">${esc(res.error)}</div>`;
+    }
+  } catch (err) {
+    box.innerHTML = `<div class="msg msg-err">Error de conexión.</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Enviar solicitud";
+  }
+}
+
+function renderMyRequests() {
+  const local = JSON.parse(localStorage.getItem("rentudia_reqs") || "[]");
+  const box = document.getElementById("myRequestsBox");
+  if (!local.length) {
+    box.innerHTML = `<p style="color:var(--muted);">No has enviado solicitudes todavía.</p>`;
+    return;
+  }
+  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>ID</th><th>Alojamiento</th><th>Ingreso</th><th>Duración</th><th>Estado</th></tr></thead><tbody>` +
+    local.map(r => `<tr><td>${esc(r.id)}</td><td>${esc(r.titulo_alojamiento)}</td><td>${esc(r.fecha_ingreso || "-")}</td><td>${esc(r.duracion_meses)} meses</td><td><span class="badge badge-pend">${esc(r.estado)}</span></td></tr>`).join("") +
+    `</tbody></table></div>`;
+}
+
+// =============================================================================
+// SUBIDA Y COMPRESIÓN DE FOTOS EN NAVEGADOR (<= 1 MB, máx 6 fotos)
+// =============================================================================
+const dropzone = document.getElementById("dropzone");
+const photoInput = document.getElementById("photoInput");
+
+dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("dragover"); });
+dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+dropzone.addEventListener("drop", e => {
+  e.preventDefault();
+  dropzone.classList.remove("dragover");
+  handleFiles(e.dataTransfer.files);
+});
+photoInput.addEventListener("change", e => handleFiles(e.target.files));
+
+async function handleFiles(fileList) {
+  const files = Array.from(fileList || []);
+  for (const f of files) {
+    if (compressedPhotos.length >= 6) break;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) continue;
+    const dataUrl = await compressImageToMax1MB(f);
+    compressedPhotos.push({ name: f.name, dataUrl });
+  }
+  renderPreviews();
+}
+
+function compressImageToMax1MB(file) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let { width, height } = img;
+        const maxDim = 1400;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        // Fondo blanco: los PNG con transparencia quedaban negros al pasar a JPEG
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        let q = 0.82;
+        let out = canvas.toDataURL("image/jpeg", q);
+        while (out.length * 0.75 > 1000000 && q > 0.35) {
+          q -= 0.1;
+          out = canvas.toDataURL("image/jpeg", q);
+        }
+        resolve(out);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPreviews() {
+  document.getElementById("previewGrid").innerHTML = compressedPhotos.map((p, i) => `
+    <div class="preview-item">
+      <img src="${p.dataUrl}" alt="preview" />
+      <button type="button" onclick="compressedPhotos.splice(${i},1); renderPreviews();">×</button>
+    </div>
+  `).join("");
+}
+
+async function submitListing(e) {
+  e.preventDefault();
+  const btn = document.getElementById("btnSubmitListing");
+  const msg = document.getElementById("hostMsg");
+  btn.disabled = true;
+  btn.textContent = "Enviando anuncio...";
+
+  const payload = {
+    action: "create_listing",
+    website: document.getElementById("hostWebsite").value,
+    data: {
+      titulo: document.getElementById("hTitulo").value,
+      barrio: document.getElementById("hBarrio").value,
+      tipo: document.getElementById("hTipo").value,
+      precio_mensual_cop: Number(document.getElementById("hPrecio").value),
+      administracion_cop: Number(document.getElementById("hAdmin").value) || 0,
+      distancia_javeriana_min: Number(document.getElementById("hDist").value),
+      area_m2: Number(document.getElementById("hArea").value) || 20,
+      habitaciones: Number(document.getElementById("hHab").value) || 1,
+      banos: Number(document.getElementById("hBanos").value) || 1,
+      capacidad: Number(document.getElementById("hCap").value) || 1,
+      direccion_aprox: document.getElementById("hDir").value,
+      servicios_incluidos: document.getElementById("hServ").value,
+      caracteristicas: document.getElementById("hCarac").value,
+      descripcion: document.getElementById("hDesc").value,
+      nombre_anfitrion: document.getElementById("hNombre").value,
+      contacto_anfitrion: document.getElementById("hContacto").value
+    },
+    photos: compressedPhotos
+  };
+
+  try {
+    const res = await apiPost(payload);
+    if (res.ok) {
+      msg.innerHTML = `<div class="msg msg-ok">${esc(res.message || "Anuncio enviado.")}</div>`;
+      e.target.reset();
+      compressedPhotos = [];
+      renderPreviews();
+    } else {
+      msg.innerHTML = `<div class="msg msg-err">${esc(res.error)}</div>`;
+    }
+  } catch (err) {
+    msg.innerHTML = `<div class="msg msg-err">Error al conectar con el backend.</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Enviar anuncio para revisión";
+  }
+}
+
+// =============================================================================
+// PANEL ADMIN
+// =============================================================================
+async function loadAdminData() {
+  const input = document.getElementById("adminKeyInput").value.trim();
+  if (input) adminKeySession = input;
+  const btn = document.getElementById("btnAdminLogin");
+  const msg = document.getElementById("adminLoginMsg");
+  btn.disabled = true;
+
+  try {
+    const res = await apiPost({ action: "all", adminKey: adminKeySession });
+    if (!res.ok) {
+      msg.innerHTML = `<div class="msg msg-err">${esc(res.error)}</div>`;
+      return;
+    }
+    document.getElementById("adminLoginPanel").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+    renderAdminDashboard(res);
+  } catch (err) {
+    msg.innerHTML = `<div class="msg msg-err">Error de conexión con Apps Script.</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderAdminDashboard(data) {
+  const q = data.quotas || {};
+  document.getElementById("quotaGrid").innerHTML = `
+    <div class="quota-card"><div class="card-meta">Anuncios hoy</div><div class="quota-val">${q.anuncios_hoy || 0} / ${q.max_anuncios_dia ?? 15}</div></div>
+    <div class="quota-card"><div class="card-meta">Solicitudes hoy</div><div class="quota-val">${q.solicitudes_hoy || 0} / ${q.max_solicitudes_dia ?? 40}</div></div>
+    <div class="quota-card"><div class="card-meta">Cola Pendientes</div><div class="quota-val">${q.total_pendientes || 0} / ${q.max_total_pendientes ?? 30}</div></div>
+  `;
+
+  const tbody = document.querySelector("#adminListingsTable tbody");
+  tbody.innerHTML = (data.alojamientos || []).map(a => {
+    const sid = safeId(a.id);
+    const st = String(a.estado || "");
+    const bCls = st === "Publicado" ? "badge-pub" : (st === "Pendiente" ? "badge-pend" : "badge-paus");
+    const photoLinks = String(a.fotos_urls || "").split(",").map(s => s.trim()).filter(Boolean)
+      .map((u, idx) => `<a href="${esc(driveViewUrl(u))}" target="_blank" rel="noopener">Foto ${idx + 1}</a>`).join(" · ");
+    return `
+      <tr>
+        <td>${esc(sid)}</td>
+        <td>${esc(a.titulo)}</td>
+        <td>${esc(a.barrio)}</td>
+        <td>${cop(a.precio_mensual_cop)}</td>
+        <td><span class="badge ${bCls}">${esc(st)}</span></td>
+        <td>${photoLinks || "—"}</td>
+        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${st !== "Publicado" ? `<button class="btn btn-success btn-sm" onclick="adminUpdateStatus('${sid}','Publicado',this)">Aprobar</button>` : ""}
+          ${st !== "Pausado" ? `<button class="btn btn-outline btn-sm" onclick="adminUpdateStatus('${sid}','Pausado',this)">Pausar</button>` : ""}
+          <button class="btn btn-danger btn-sm" onclick="adminDelete('${sid}',this)">Eliminar</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  const rbody = document.querySelector("#adminRequestsTable tbody");
+  rbody.innerHTML = (data.solicitudes || []).map(r => {
+    const rid = safeId(r.id);
+    const st = String(r.estado || "Nueva");
+    return `
+      <tr>
+        <td>${esc(rid)}</td>
+        <td>${esc(r.titulo_alojamiento)}</td>
+        <td>${esc(r.nombre_estudiante)}</td>
+        <td>${esc(r.correo_estudiante)}<br><small>${esc(r.telefono_estudiante)}</small></td>
+        <td>${esc(fmtDate(r.fecha_ingreso) || "-")} (${esc(r.duracion_meses || 5)} m)</td>
+        <td>
+          <select onchange="adminUpdateReqStatus('${rid}', this.value, this)" style="padding:5px; border-radius:6px; border:1px solid var(--border);">
+            <option ${st==="Nueva"?"selected":""}>Nueva</option>
+            <option ${st==="Contactado"?"selected":""}>Contactado</option>
+            <option ${st==="Cerrada"?"selected":""}>Cerrada</option>
+          </select>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+// Antes estas acciones ignoraban los errores del backend (clave vencida, ID inexistente, red caída)
+async function adminAction(payload) {
+  try {
+    const res = await apiPost(payload);
+    if (!res.ok) alert("No se pudo completar la acción: " + (res.error || "error desconocido"));
+    return res;
+  } catch (err) {
+    alert("Error de conexión con Apps Script.");
+    return { ok: false };
+  }
+}
+
+async function adminUpdateStatus(id, estado, btn) {
+  btn.disabled = true;
+  await adminAction({ action: "update_status", adminKey: adminKeySession, id, estado });
+  loadAdminData();
+}
+
+async function adminDelete(id, btn) {
+  if (!confirm("¿Eliminar este anuncio y enviar sus fotos de Rentudia_Fotos a la papelera?")) return;
+  btn.disabled = true;
+  await adminAction({ action: "delete_listing", adminKey: adminKeySession, id });
+  loadAdminData();
+}
+
+async function adminUpdateReqStatus(id, estado, sel) {
+  sel.disabled = true;
+  const res = await adminAction({ action: "update_request_status", adminKey: adminKeySession, id, estado });
+  if (!res.ok) loadAdminData();
+  sel.disabled = false;
+}
+
+// Init
+saveFavs(getFavs());
+loadPublicListings();
+</script>
+</body>
+</html>

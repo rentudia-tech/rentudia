@@ -1,0 +1,4 @@
+# Solo se publica la página. Code.gs, la base de datos y demás quedan fuera del repositorio público.
+*
+!index.html
+!.gitignore
